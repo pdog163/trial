@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carobaka💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(270deg, #ff003c, #ff6f91, #845ec2, #ffc75f);
+      background-size: 600% 600%;
+      animation: bgMove 8s linear infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 6px;
+      padding: 28px 20px;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      border: 2px solid #ff003c;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    h1 {
+      color: #ff003c;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #333;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .buttons {
+      position: relative;
+      height: 70px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      border-radius: 6px;
+      border: 2px solid black;
+      padding: 14px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.25s ease;
+    }
+
+    #yesBtn {
+      background: #ff003c;
+      color: white;
+      box-shadow: 4px 4px 0 black;
+      z-index: 5;
+      left: 0;
+    }
+
+    #noBtn {
+      background: #f2f2f2;
+      color: #111;
+      box-shadow: 4px 4px 0 black;
+      right: 0;
+      z-index: 3;
+    }
+
+    #yesBtn.fullscreen {
+      position: fixed;
+      inset: 2%;
+      width: 96vw;
+      height: 96vh;
+      font-size: 2.2rem;
+      z-index: 20;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Please mommy.</p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClicked()">YES</button>
+      <button id="noBtn" onclick="noClicked()">NO</button>
+    </div>
+  </div>
+
+  <script>
+    let noClicks = 0;
+
+    const messages = [
+      "Wrong.",
+      "Nope.",
+      "Are you sure?",
+      "Really sure?",
+      "awkward silence....",
+      "Just stop.",
+      "Accept your fate.",
+      "There is only YES."
+    ];
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    function noClicked() {
+      alert(messages[Math.min(noClicks, messages.length - 1)]);
+      noClicks++;
+
+      // YES expands & moves toward NO
+      const grow = 1 + noClicks * 0.35;
+      yesBtn.style.transform = `scale(${grow})`;
+
+      // NO shrinks + gets buried
+      const shrink = Math.max(0.15, 1 - noClicks * 0.18);
+      noBtn.style.transform = `scale(${shrink})`;
+      noBtn.style.zIndex = 1;
+
+      // After enough clicks YES fully covers NO
+      if (noClicks >= 6) {
+        yesBtn.style.width = "110%";
+        yesBtn.style.height = "120%";
+        yesBtn.style.left = "-5%";
+        yesBtn.style.top = "-25%";
+        noBtn.style.display = "none";
+      }
+
+      if (noClicks >= 8) {
+        yesBtn.classList.add("fullscreen");
+        document.querySelector(".card").style.display = "none";
+      }
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background:#ff003c;
+          color:white;
+          font-size:2.5rem;
+          text-align:center;
+          padding:20px;
+          font-weight:bold;
+        ">
+          💖 CORRECT 💖<br><br>
+          yay!! 😌
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
